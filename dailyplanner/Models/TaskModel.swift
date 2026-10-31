@@ -20,14 +20,6 @@ class TaskModel: Identifiable {
     }
 }
 
-extension TaskModel: Transferable {
-    static var transferRepresentation: some TransferRepresentation {
-        ProxyRepresentation { task in
-            TaskTransfer(id: task.id, name: task.name, desc: task.desc, color: task.color, icon: task.icon)
-        }
-    }
-}
-
 struct TaskTransfer: Codable, Transferable {
     let id: UUID
     let name: String

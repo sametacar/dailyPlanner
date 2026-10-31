@@ -21,6 +21,22 @@ enum TimeFormat: String, CaseIterable {
     }
 }
 
+/// Which hours the daily timeline shows.
+enum TimelineRange: String, CaseIterable {
+    case sixToMidnight = "06-24"
+    case fullDay = "00-24"
+
+    /// First hour slot on the timeline; the last slot is always 23:00-00:00.
+    var firstHour: Int {
+        switch self {
+        case .sixToMidnight:
+            return 6
+        case .fullDay:
+            return 0
+        }
+    }
+}
+
 enum LanguageMode: String, CaseIterable {
     case english = "en"
     case turkish = "tr"
@@ -33,6 +49,7 @@ enum LanguageMode: String, CaseIterable {
     case chineseTraditional = "zh-Hant"
     case danish = "da"
     case norwegian = "nb"
+    case japanese = "ja"
     /*
     case polish = "pl"
     case french = "fr"
@@ -63,6 +80,8 @@ enum LanguageMode: String, CaseIterable {
             return "settings.language.danish".localized
         case .norwegian:
              return "settings.language.norwegian".localized
+        case .japanese:
+            return "settings.language.japanese".localized
        /*
         case .polish:
             return "settings.language.polish".localized
@@ -125,6 +144,12 @@ class ThemeManager {
         }
     }
 
+    var timelineRange: TimelineRange {
+        didSet {
+            UserDefaults.standard.set(timelineRange.rawValue, forKey: "timelineRange")
+        }
+    }
+
     var language: LanguageMode {
         didSet {
             UserDefaults.standard.set(language.rawValue, forKey: "language")
@@ -145,6 +170,13 @@ class ThemeManager {
             self.timeFormat = format
         } else {
             self.timeFormat = .twentyFourHour
+        }
+
+        if let savedRange = UserDefaults.standard.string(forKey: "timelineRange"),
+           let range = TimelineRange(rawValue: savedRange) {
+            self.timelineRange = range
+        } else {
+            self.timelineRange = .sixToMidnight
         }
 
         if let savedLanguage = UserDefaults.standard.string(forKey: "language"),
@@ -171,6 +203,8 @@ class ThemeManager {
                 self.language = .danish
             case "nb", "no":
                  self.language = .norwegian
+            case "ja":
+                self.language = .japanese
             case "zh":
                 // Detect if Traditional or Simplified based on region
                 let region = Locale.current.region?.identifier ?? ""
@@ -227,6 +261,28 @@ class ThemeManager {
             }
         case .twentyFourHour:
             return String(format: "%02d:00", hour)
+        }
+    }
+
+    /// e.g. "06:00 – 23:59" or "6:00 AM – 11:59 PM", following the time format.
+    func formattedRange(_ range: TimelineRange) -> String {
+        "\(formattedTime(hour: range.firstHour, minute: 0)) – \(formattedTime(hour: 23, minute: 59))"
+    }
+
+    func formattedTime(hour: Int, minute: Int) -> String {
+        switch timeFormat {
+        case .twelveHour:
+            if hour == 0 {
+                return String(format: "12:%02d AM", minute)
+            } else if hour < 12 {
+                return String(format: "%d:%02d AM", hour, minute)
+            } else if hour == 12 {
+                return String(format: "12:%02d PM", minute)
+            } else {
+                return String(format: "%d:%02d PM", hour - 12, minute)
+            }
+        case .twentyFourHour:
+            return String(format: "%02d:%02d", hour, minute)
         }
     }
 }

@@ -13,6 +13,12 @@
 "copyplan.overwrite.title" = "Remplacer le plan d'aujourd'hui ?";
 "copyplan.overwrite.message" = "Aujourd'hui a déjà un plan. Voulez-vous le supprimer et copier le plan d'hier à la place ?";
 "copyplan.button.overwrite" = "Copier";
+"day.yesterday" = "Hier";
+"day.today" = "Aujourd'hui";
+"day.tomorrow" = "Demain";
+"copyplan.tomorrow.empty.message" = "Aujourd'hui n'a aucun plan enregistré à copier.";
+"copyplan.tomorrow.overwrite.title" = "Remplacer le plan de demain ?";
+"copyplan.tomorrow.overwrite.message" = "Demain a déjà un plan. Voulez-vous le supprimer et copier le plan d'aujourd'hui ?";
 
 /* Task Add Sheet */
 "taskadd.title" = "Ajouter une tâche";
@@ -27,6 +33,7 @@
 /* Settings */
 "settings.title" = "Paramètres";
 "settings.section.appearance" = "Apparence";
+"settings.version.label" = "Version";
 "settings.theme.label" = "Thème";
 "settings.theme.light" = "Clair";
 "settings.theme.dark" = "Sombre";
@@ -34,6 +41,7 @@
 "settings.timeformat.label" = "Format de l'heure";
 "settings.timeformat.12h" = "12 heures";
 "settings.timeformat.24h" = "24 heures";
+"settings.timelinerange.label" = "Heures affichées";
 "settings.language.label" = "Langue";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -50,6 +58,7 @@
 "settings.language.romanian" = "Română";
 "settings.language.chinese_simplified" = "简体中文";
 "settings.language.chinese_traditional" = "繁體中文";
+"settings.language.japanese" = "日本語";
 
 /* Settings - Support Section */
 "settings.section.support" = "Soutenir";
@@ -68,3 +77,40 @@
 "tips.success.title" = "Merci! 💚";
 "tips.success.message" = "Votre soutien signifie tout!";
 "tips.error.title" = "Quelque chose s'est mal passé";
+"taskedit.title" = "Modifier la tâche";
+"taskedit.button.save" = "Enregistrer";
+"taskedit.button.delete" = "Supprimer la tâche";
+"taskresize.starttime.title" = "Heure de début";
+"taskresize.endtime.title" = "Heure de fin";
+"taskresize.picker.conflict" = "Cette heure chevauche une autre tâche";
+"taskschedule.button.remove" = "Retirer la tâche";
+"whatsnew.title" = "Nouveautés";
+"whatsnew.version" = "Version %@";
+"whatsnew.button.continue" = "Continuer";
+"whatsnew.1.4.feature1.title" = "Durées de tâches flexibles";
+"whatsnew.1.4.feature1.subtitle" = "Vous pouvez désormais ajuster la durée des tâches par tranches de 15, 30 et 45 minutes";
+"whatsnew.1.4.feature2.title" = "Nouvelles couleurs de tâches";
+"whatsnew.1.4.feature2.subtitle" = "De nouvelles options de couleur ont été ajoutées pour personnaliser vos tâches";
+"whatsnew.1.4.feature3.title" = "Prise en charge du japonais";
+"whatsnew.1.4.feature3.subtitle" = "L'application est désormais aussi disponible en japonais — Konnichiwa!";
+"howitworks.step1.title" = "Créer une tâche";
+"howitworks.step1.subtitle" = "Appuyez sur l'icône du panneau pour ouvrir votre liste de tâches, puis ajoutez votre première tâche avec +";
+"howitworks.step2.title" = "Planifiez votre journée";
+"howitworks.step2.subtitle" = "Faites glisser une tâche de la liste vers la chronologie pour la planifier";
+"howitworks.step3.title" = "Ajustez l'heure";
+"howitworks.step3.subtitle" = "Si vous souhaitez régler l'heure plus précisément, faites glisser les bords, ou appuyez sur l'horloge pour choisir l'heure exacte.";
+"howitworks.button.done" = "Commencer";
+"settings.howitworks.title" = "Comment ça marche";
+"howitworks.button.next" = "Suivant";
+"whatsnew.1.5.feature1.title" = "Widget pour l'écran d'accueil";
+"whatsnew.1.5.feature1.subtitle" = "Votre plan du jour, directement sur l'écran d'accueil. Touchez longuement une zone vide, appuyez sur + et cherchez Daily Planner.";
+
+"welcome.task.name" = "Bienvenue dans Daily Planner";
+"welcome.task.desc" = "Ta première tâche. Touche-la pour la redimensionner ou la supprimer, ou fais glisser des tâches de ta liste sur la chronologie.";
+
+"whatsnew.1.6.feature1.title" = "Planifie les 24 heures";
+"whatsnew.1.6.feature1.subtitle" = "Couche-tard ou lève-tôt ? Va dans Paramètres → Heures affichées et choisis 00:00 – 23:59 pour planifier toute ta journée.";
+"whatsnew.1.6.feature2.title" = "Planifie demain";
+"whatsnew.1.6.feature2.subtitle" = "Touche le nom du jour en haut et choisis Demain pour préparer ta prochaine journée à l'avance.";
+"whatsnew.1.6.feature3.title" = "Le widget suit tes heures";
+"whatsnew.1.6.feature3.subtitle" = "Tu planifies les 24 heures ? Le widget affiche désormais aussi tes tâches tard le soir et tôt le matin.";

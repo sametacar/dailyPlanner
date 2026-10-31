@@ -13,6 +13,12 @@
 "copyplan.overwrite.title" = "Overskrive dagens plan?";
 "copyplan.overwrite.message" = "I dag har allerede en plan. Vil du slette den og kopiere gårsdagens plan i stedet?";
 "copyplan.button.overwrite" = "Kopier";
+"day.yesterday" = "I går";
+"day.today" = "I dag";
+"day.tomorrow" = "I morgen";
+"copyplan.tomorrow.empty.message" = "I dag har ingen lagret plan å kopiere.";
+"copyplan.tomorrow.overwrite.title" = "Overskrive morgendagens plan?";
+"copyplan.tomorrow.overwrite.message" = "I morgen har allerede en plan. Vil du slette den og kopiere dagens plan i stedet?";
 
 /* Task Add Sheet */
 "taskadd.title" = "Legg til oppgave";
@@ -27,6 +33,7 @@
 /* Settings */
 "settings.title" = "Innstillinger";
 "settings.section.appearance" = "Utseende";
+"settings.version.label" = "Versjon";
 "settings.theme.label" = "Tema";
 "settings.theme.light" = "Lys";
 "settings.theme.dark" = "Mørk";
@@ -34,6 +41,7 @@
 "settings.timeformat.label" = "Tidsformat";
 "settings.timeformat.12h" = "12-timer";
 "settings.timeformat.24h" = "24-timer";
+"settings.timelinerange.label" = "Viste timer";
 "settings.language.label" = "Språk";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -50,6 +58,7 @@
 "settings.language.romanian" = "Română";
 "settings.language.chinese_simplified" = "简体中文";
 "settings.language.chinese_traditional" = "繁體中文";
+"settings.language.japanese" = "日本語";
 
 /* Settings - Support Section */
 "settings.section.support" = "Støtt";
@@ -68,3 +77,40 @@
 "tips.success.title" = "Takk! 💚";
 "tips.success.message" = "Din støtte betyr alt!";
 "tips.error.title" = "Noe gikk galt";
+"taskedit.title" = "Rediger oppgave";
+"taskedit.button.save" = "Lagre";
+"taskedit.button.delete" = "Slett oppgave";
+"taskresize.starttime.title" = "Starttidspunkt";
+"taskresize.endtime.title" = "Sluttidspunkt";
+"taskresize.picker.conflict" = "Dette tidspunktet overlapper en annen oppgave";
+"taskschedule.button.remove" = "Fjern oppgave";
+"whatsnew.title" = "Nyheter";
+"whatsnew.version" = "Versjon %@";
+"whatsnew.button.continue" = "Fortsett";
+"whatsnew.1.4.feature1.title" = "Fleksibel oppgavevarighet";
+"whatsnew.1.4.feature1.subtitle" = "Du kan nå stille oppgavevarighet i intervaller på 15, 30 og 45 minutter";
+"whatsnew.1.4.feature2.title" = "Nye oppgavefarger";
+"whatsnew.1.4.feature2.subtitle" = "Nye fargevalg er lagt til for å tilpasse oppgavene dine";
+"whatsnew.1.4.feature3.title" = "Japansk støtte";
+"whatsnew.1.4.feature3.subtitle" = "Appen er nå også tilgjengelig på japansk — Konnichiwa!";
+"howitworks.step1.title" = "Opprett en oppgave";
+"howitworks.step1.subtitle" = "Trykk på panelikonet for å åpne oppgavelisten din, og legg til din første oppgave med +";
+"howitworks.step2.title" = "Planlegg dagen din";
+"howitworks.step2.subtitle" = "Dra en oppgave fra listen til tidslinjen for å planlegge den";
+"howitworks.step3.title" = "Juster tiden";
+"howitworks.step3.subtitle" = "Hvis du vil justere tiden mer presist, dra i kantene, eller trykk på klokken for å velge nøyaktig tid.";
+"howitworks.button.done" = "Kom i gang";
+"settings.howitworks.title" = "Slik fungerer det";
+"howitworks.button.next" = "Neste";
+"whatsnew.1.5.feature1.title" = "Widget for Hjem-skjermen";
+"whatsnew.1.5.feature1.subtitle" = "Dagsplanen din, rett på Hjem-skjermen. Hold inne på et tomt område, trykk på + og søk etter Daily Planner.";
+
+"welcome.task.name" = "Velkommen til Daily Planner";
+"welcome.task.desc" = "Din første oppgave. Trykk på den for å endre størrelse eller slette den, eller dra oppgaver fra listen din til tidslinjen.";
+
+"whatsnew.1.6.feature1.title" = "Planlegg alle 24 timer";
+"whatsnew.1.6.feature1.subtitle" = "Nattugle eller morgenfugl? Gå til Innstillinger → Viste timer og velg 00:00 – 23:59 for å planlegge hele dagen.";
+"whatsnew.1.6.feature2.title" = "Planlegg i morgen";
+"whatsnew.1.6.feature2.subtitle" = "Trykk på dagens navn øverst og velg I morgen for å forberede neste dag på forhånd.";
+"whatsnew.1.6.feature3.title" = "Widgeten følger timene dine";
+"whatsnew.1.6.feature3.subtitle" = "Planlegger du alle 24 timer? Widgeten viser nå også oppgavene dine sent på kvelden og tidlig om morgenen.";

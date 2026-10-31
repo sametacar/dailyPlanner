@@ -12,6 +12,8 @@ import UniformTypeIdentifiers
 struct TimeSlotRow: View {
     let timeSlot: TimeSlot
     let currentDate: Date
+    /// False on yesterday's view-only timeline.
+    let acceptsDrops: Bool
     let onTaskDrop: (TaskTransfer) -> Void
     @State private var isTargeted = false
     @Environment(DragStateManager.self) private var dragStateManager
@@ -19,20 +21,7 @@ struct TimeSlotRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
-            // Time label - vertically centered on the hour boundary line, not
-            // top-aligned to it, so it reads as "this hour starts here" like
-            // Apple Calendar's hour labels.
-            Text(themeManager.formattedTime(hour: timeSlot.hour))
-                .font(.system(size: themeManager.timeFormat == .twelveHour ? 11 : 14, weight: .medium))
-                .foregroundStyle(Color.dpSecondaryText)
-                .frame(width: 60, alignment: .trailing)
-                .padding(.trailing, 12)
-                .alignmentGuide(.top) { dimensions in
-                    // Nudged up slightly from the pure geometric center: digit
-                    // glyphs have no descenders, so their optical center sits
-                    // a bit above the font's full line-height midpoint.
-                    dimensions[VerticalAlignment.center] + 8
-                }
+            HourLabel(hour: timeSlot.hour)
 
             // Divider line
             Rectangle()
@@ -45,11 +34,12 @@ struct TimeSlotRow: View {
                 .frame(height: 60)
                 .contentShape(Rectangle())
                 .dropDestination(for: TaskTransfer.self) { items, location in
-                    guard let taskTransfer = items.first else { return false }
+                    guard acceptsDrops, let taskTransfer = items.first else { return false }
                     print("Task dropped: \(taskTransfer.name) at \(timeSlot.hour):00")
                     onTaskDrop(taskTransfer)
                     return true
                 } isTargeted: { targeted in
+                    guard acceptsDrops else { return }
                     withAnimation(.easeInOut(duration: 0.2)) {
                         isTargeted = targeted
                         // Update global drag state
@@ -87,6 +77,44 @@ struct TimeSlotRow: View {
             }
         }
         .animation(.easeInOut(duration: 0.25), value: dragStateManager.isDraggingTask)
+    }
+}
+
+/// Closing 00:00 mark under the last hour, showing where the day ends.
+/// Laid out like a TimeSlotRow so its label lines up with the others,
+/// but it's not a drop zone: anything after it belongs to tomorrow.
+struct ClosingTimeRow: View {
+    var body: some View {
+        HStack(alignment: .top, spacing: 0) {
+            HourLabel(hour: 0)
+
+            Color.clear
+                .frame(maxWidth: .infinity)
+                .frame(height: 24)
+        }
+        .frame(height: 24)
+    }
+}
+
+/// Time label - vertically centered on the hour boundary line, not
+/// top-aligned to it, so it reads as "this hour starts here" like
+/// Apple Calendar's hour labels.
+private struct HourLabel: View {
+    let hour: Int
+    @Environment(ThemeManager.self) private var themeManager
+
+    var body: some View {
+        Text(themeManager.formattedTime(hour: hour))
+            .font(.system(size: themeManager.timeFormat == .twelveHour ? 11 : 14, weight: .medium))
+            .foregroundStyle(Color.dpSecondaryText)
+            .frame(width: 60, alignment: .trailing)
+            .padding(.trailing, 12)
+            .alignmentGuide(.top) { dimensions in
+                // Nudged up slightly from the pure geometric center: digit
+                // glyphs have no descenders, so their optical center sits
+                // a bit above the font's full line-height midpoint.
+                dimensions[VerticalAlignment.center] + 8
+            }
     }
 }
 

@@ -13,6 +13,12 @@
 "copyplan.overwrite.title" = "Heutigen Plan überschreiben?";
 "copyplan.overwrite.message" = "Für heute existiert bereits ein Plan. Möchten Sie ihn löschen und stattdessen den Plan von gestern kopieren?";
 "copyplan.button.overwrite" = "Kopieren";
+"day.yesterday" = "Gestern";
+"day.today" = "Heute";
+"day.tomorrow" = "Morgen";
+"copyplan.tomorrow.empty.message" = "Heute gibt es keinen gespeicherten Plan zum Kopieren.";
+"copyplan.tomorrow.overwrite.title" = "Plan für morgen überschreiben?";
+"copyplan.tomorrow.overwrite.message" = "Morgen hat bereits einen Plan. Möchtest du ihn löschen und stattdessen den heutigen Plan kopieren?";
 
 /* Task Add Sheet */
 "taskadd.title" = "Aufgabe hinzufügen";
@@ -27,6 +33,7 @@
 /* Settings */
 "settings.title" = "Einstellungen";
 "settings.section.appearance" = "Aussehen";
+"settings.version.label" = "Version";
 "settings.theme.label" = "Thema";
 "settings.theme.light" = "Hell";
 "settings.theme.dark" = "Dunkel";
@@ -34,6 +41,7 @@
 "settings.timeformat.label" = "Zeitformat";
 "settings.timeformat.12h" = "12-Stunden";
 "settings.timeformat.24h" = "24-Stunden";
+"settings.timelinerange.label" = "Angezeigte Stunden";
 "settings.language.label" = "Sprache";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -50,6 +58,7 @@
 "settings.language.romanian" = "Română";
 "settings.language.chinese_simplified" = "简体中文";
 "settings.language.chinese_traditional" = "繁體中文";
+"settings.language.japanese" = "日本語";
 
 /* Settings - Support Section */
 "settings.section.support" = "Unterstützen";
@@ -68,3 +77,40 @@
 "tips.success.title" = "Vielen Dank! 💚";
 "tips.success.message" = "Deine Unterstützung bedeutet mir alles!";
 "tips.error.title" = "Etwas ist schief gelaufen";
+"taskedit.title" = "Aufgabe bearbeiten";
+"taskedit.button.save" = "Speichern";
+"taskedit.button.delete" = "Aufgabe löschen";
+"taskresize.starttime.title" = "Startzeit";
+"taskresize.endtime.title" = "Endzeit";
+"taskresize.picker.conflict" = "Diese Zeit überschneidet sich mit einer anderen Aufgabe";
+"taskschedule.button.remove" = "Aufgabe entfernen";
+"whatsnew.title" = "Neuigkeiten";
+"whatsnew.version" = "Version %@";
+"whatsnew.button.continue" = "Weiter";
+"whatsnew.1.4.feature1.title" = "Flexible Aufgabendauer";
+"whatsnew.1.4.feature1.subtitle" = "Du kannst die Dauer von Aufgaben jetzt in 15-, 30- und 45-Minuten-Schritten festlegen";
+"whatsnew.1.4.feature2.title" = "Neue Aufgabenfarben";
+"whatsnew.1.4.feature2.subtitle" = "Neue Farboptionen wurden hinzugefügt, um deine Aufgaben zu personalisieren";
+"whatsnew.1.4.feature3.title" = "Japanisch-Unterstützung";
+"whatsnew.1.4.feature3.subtitle" = "Die App ist jetzt auch auf Japanisch verfügbar — Konnichiwa!";
+"howitworks.step1.title" = "Aufgabe erstellen";
+"howitworks.step1.subtitle" = "Tippe auf das Panel-Symbol, um deine Aufgabenliste zu öffnen, und füge mit + deine erste Aufgabe hinzu";
+"howitworks.step2.title" = "Plane deinen Tag";
+"howitworks.step2.subtitle" = "Ziehe eine Aufgabe aus der Liste auf die Zeitleiste, um sie einzuplanen";
+"howitworks.step3.title" = "Passe die Zeit an";
+"howitworks.step3.subtitle" = "Wenn du die Zeit genauer einstellen möchtest, ziehe die Ränder oder tippe auf die Uhr, um die genaue Zeit zu wählen.";
+"howitworks.button.done" = "Loslegen";
+"settings.howitworks.title" = "So funktioniert's";
+"howitworks.button.next" = "Weiter";
+"whatsnew.1.5.feature1.title" = "Home-Bildschirm-Widget";
+"whatsnew.1.5.feature1.subtitle" = "Dein Tagesplan direkt auf dem Home-Bildschirm. Halte eine leere Stelle gedrückt, tippe auf + und suche nach Daily Planner.";
+
+"welcome.task.name" = "Willkommen bei Daily Planner";
+"welcome.task.desc" = "Deine erste Aufgabe. Tippe darauf, um sie anzupassen oder zu löschen, oder ziehe Aufgaben aus deiner Liste in die Zeitleiste.";
+
+"whatsnew.1.6.feature1.title" = "Plane alle 24 Stunden";
+"whatsnew.1.6.feature1.subtitle" = "Nachteule oder Frühaufsteher? Wähle unter Einstellungen → Angezeigte Stunden die Option 00:00 – 23:59, um deinen ganzen Tag zu planen.";
+"whatsnew.1.6.feature2.title" = "Plane den morgigen Tag";
+"whatsnew.1.6.feature2.subtitle" = "Tippe oben auf den Tagesnamen und wähle Morgen, um deinen nächsten Tag vorzubereiten.";
+"whatsnew.1.6.feature3.title" = "Widget folgt deinen Stunden";
+"whatsnew.1.6.feature3.subtitle" = "Planst du alle 24 Stunden? Das Widget zeigt jetzt auch deine Aufgaben spät in der Nacht und früh am Morgen.";

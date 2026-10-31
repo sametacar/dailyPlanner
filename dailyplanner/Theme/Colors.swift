@@ -18,8 +18,14 @@ extension Color {
     static let dpSecondaryText = Color("SecondaryText")
     static let dpAccentText = Color("AccentText")
 
+    // MARK: - Day Colors
+    // Soft red / light blue in dark mode, deeper tones in light mode so the
+    // date stays readable on the white background.
+    static let dpDayYesterday = Color("DayYesterday")
+    static let dpDayTomorrow = Color("DayTomorrow")
+
     // MARK: - UI Element Colors
-    static let dpSeparator = Color("SeparatorColor")
+    static let dpSeparator = Color("SeparatorLine")
     static let dpTimelineLine = Color("TimelineLine")
 
     // MARK: - Task Colors
@@ -28,20 +34,4 @@ extension Color {
     static let dpTaskOrange = Color("TaskOrange")
     static let dpTaskPurple = Color("TaskPurple")
     static let dpTaskRed = Color("TaskRed")
-
-    // MARK: - Hex Color Initializer
-    init(hex: String) {
-        var cleanedHex = hex.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        cleanedHex = cleanedHex.hasPrefix("#") ? String(cleanedHex.dropFirst()) : cleanedHex
-
-        let scanner = Scanner(string: cleanedHex)
-        var rgb: UInt64 = 0
-        scanner.scanHexInt64(&rgb)
-
-        let red = Double((rgb >> 16) & 0xFF) / 255.0
-        let green = Double((rgb >> 8) & 0xFF) / 255.0
-        let blue = Double(rgb & 0xFF) / 255.0
-
-        self.init(red: red, green: green, blue: blue)
-    }
 }

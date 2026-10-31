@@ -4,7 +4,7 @@
 "delete.button.delete" = "Delete";
 
 /* Empty State */
-"tasks.empty.message" = "Hello, World!";
+"tasks.empty.message" = "Tap the + icon to create a task";
 
 /* Copy Yesterday's Plan */
 "copyplan.empty.title" = "No Plan to Copy";
@@ -13,6 +13,12 @@
 "copyplan.overwrite.title" = "Overwrite Today's Plan?";
 "copyplan.overwrite.message" = "Today already has a plan. Do you want to delete it and copy yesterday's plan instead?";
 "copyplan.button.overwrite" = "Copy";
+"day.yesterday" = "Yesterday";
+"day.today" = "Today";
+"day.tomorrow" = "Tomorrow";
+"copyplan.tomorrow.empty.message" = "Today has no saved plan to copy.";
+"copyplan.tomorrow.overwrite.title" = "Overwrite Tomorrow's Plan?";
+"copyplan.tomorrow.overwrite.message" = "Tomorrow already has a plan. Do you want to delete it and copy today's plan instead?";
 
 /* Task Add Sheet */
 "taskadd.title" = "Add Task";
@@ -28,10 +34,14 @@
 "taskedit.title" = "Edit Task";
 "taskedit.button.save" = "Save";
 "taskedit.button.delete" = "Delete Task";
+"taskresize.starttime.title" = "Start Time";
+"taskresize.endtime.title" = "End Time";
+"taskresize.picker.conflict" = "This time overlaps another task";
 
 /* Settings */
 "settings.title" = "Settings";
 "settings.section.appearance" = "Appearance";
+"settings.version.label" = "Version";
 "settings.theme.label" = "Theme";
 "settings.theme.light" = "Light";
 "settings.theme.dark" = "Dark";
@@ -39,6 +49,7 @@
 "settings.timeformat.label" = "Time Format";
 "settings.timeformat.12h" = "12-Hour";
 "settings.timeformat.24h" = "24-Hour";
+"settings.timelinerange.label" = "Timeline Hours";
 "settings.language.label" = "Language";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -55,6 +66,7 @@
 "settings.language.romanian" = "Română";
 "settings.language.chinese_simplified" = "简体中文";
 "settings.language.chinese_traditional" = "繁體中文";
+"settings.language.japanese" = "日本語";
 
 /* Settings - Support Section */
 "settings.section.support" = "Support";
@@ -73,3 +85,34 @@
 "tips.success.title" = "Thank you! 💚";
 "tips.success.message" = "Your support means everything!";
 "tips.error.title" = "Something went wrong";
+"taskschedule.button.remove" = "Remove Task";
+"whatsnew.title" = "What's New";
+"whatsnew.version" = "Version %@";
+"whatsnew.button.continue" = "Continue";
+"whatsnew.1.4.feature1.title" = "Flexible Task Durations";
+"whatsnew.1.4.feature1.subtitle" = "You can now set task durations in 15, 30, and 45-minute increments";
+"whatsnew.1.4.feature2.title" = "New Task Colors";
+"whatsnew.1.4.feature2.subtitle" = "New color options have been added to personalize your tasks";
+"whatsnew.1.4.feature3.title" = "Japanese Support";
+"whatsnew.1.4.feature3.subtitle" = "The app is now available in Japanese too — Konnichiwa!";
+"howitworks.step1.title" = "Create a Task";
+"howitworks.step1.subtitle" = "Tap the panel icon to open your task list, then add your first task with +";
+"howitworks.step2.title" = "Plan Your Day";
+"howitworks.step2.subtitle" = "Drag a task from the list onto the timeline to schedule it";
+"howitworks.step3.title" = "Adjust the Time";
+"howitworks.step3.subtitle" = "If you want to fine-tune the time, drag the edges, or tap the clock to pick the exact time.";
+"howitworks.button.done" = "Get Started";
+"settings.howitworks.title" = "How It Works";
+"howitworks.button.next" = "Next";
+"whatsnew.1.5.feature1.title" = "Home Screen Widget";
+"whatsnew.1.5.feature1.subtitle" = "Your daily plan, right on your Home Screen. Long-press an empty area, tap +, and search for Daily Planner.";
+
+"welcome.task.name" = "Welcome to Daily Planner";
+"welcome.task.desc" = "Your first task. Tap it to resize or delete, or drag tasks from your list onto the timeline.";
+
+"whatsnew.1.6.feature1.title" = "Plan All 24 Hours";
+"whatsnew.1.6.feature1.subtitle" = "Night owl or early bird? Go to Settings → Timeline Hours and pick the range that starts at midnight to plan your whole day.";
+"whatsnew.1.6.feature2.title" = "Plan Tomorrow";
+"whatsnew.1.6.feature2.subtitle" = "Tap the day name at the top and choose Tomorrow to get your next day ready in advance.";
+"whatsnew.1.6.feature3.title" = "Widget Follows Your Hours";
+"whatsnew.1.6.feature3.subtitle" = "Planning all 24 hours? The widget now shows your late-night and early-morning tasks too.";

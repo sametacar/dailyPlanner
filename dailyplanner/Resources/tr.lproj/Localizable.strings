@@ -13,6 +13,12 @@
 "copyplan.overwrite.title" = "Bugünün Planı Silinsin mi?";
 "copyplan.overwrite.message" = "Bugünün planı dolu. Silip dünün planını kopyalamak ister misiniz?";
 "copyplan.button.overwrite" = "Kopyala";
+"day.yesterday" = "Dün";
+"day.today" = "Bugün";
+"day.tomorrow" = "Yarın";
+"copyplan.tomorrow.empty.message" = "Bugünün kaydı boş, kopyalanacak bir plan yok.";
+"copyplan.tomorrow.overwrite.title" = "Yarının Planı Silinsin mi?";
+"copyplan.tomorrow.overwrite.message" = "Yarının planı dolu. Silip bugünün planını kopyalamak ister misiniz?";
 
 /* Task Add Sheet */
 "taskadd.title" = "Görev Ekle";
@@ -28,10 +34,14 @@
 "taskedit.title" = "Görevi Düzenle";
 "taskedit.button.save" = "Kaydet";
 "taskedit.button.delete" = "Görevi Sil";
+"taskresize.starttime.title" = "Başlangıç Saati";
+"taskresize.endtime.title" = "Bitiş Saati";
+"taskresize.picker.conflict" = "Bu saat başka bir görevle çakışıyor";
 
 /* Settings */
 "settings.title" = "Ayarlar";
 "settings.section.appearance" = "Görünüm";
+"settings.version.label" = "Sürüm";
 "settings.theme.label" = "Tema";
 "settings.theme.light" = "Açık";
 "settings.theme.dark" = "Koyu";
@@ -39,6 +49,7 @@
 "settings.timeformat.label" = "Saat Formatı";
 "settings.timeformat.12h" = "12 Saat";
 "settings.timeformat.24h" = "24 Saat";
+"settings.timelinerange.label" = "Gösterilen Saatler";
 "settings.language.label" = "Dil";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -55,6 +66,7 @@
 "settings.language.romanian" = "Română";
 "settings.language.chinese_simplified" = "简体中文";
 "settings.language.chinese_traditional" = "繁體中文";
+"settings.language.japanese" = "日本語";
 
 /* Settings - Support Section */
 "settings.section.support" = "Destek";
@@ -73,3 +85,34 @@
 "tips.success.title" = "Teşekkürler! 💚";
 "tips.success.message" = "Desteğin benim için her şey demek!";
 "tips.error.title" = "Bir şeyler ters gitti";
+"taskschedule.button.remove" = "Görevi Kaldır";
+"whatsnew.title" = "Yenilikler";
+"whatsnew.version" = "Sürüm %@";
+"whatsnew.button.continue" = "Devam Et";
+"whatsnew.1.4.feature1.title" = "Esnek Görev Süreleri";
+"whatsnew.1.4.feature1.subtitle" = "Görev sürelerini artık 15, 30 ve 45 dakikalık dilimlerle ayarlayabilirsin";
+"whatsnew.1.4.feature2.title" = "Yeni Görev Renkleri";
+"whatsnew.1.4.feature2.subtitle" = "Görevlerini kişiselleştirmek için yeni renk seçenekleri eklendi";
+"whatsnew.1.4.feature3.title" = "Japonca Desteği";
+"whatsnew.1.4.feature3.subtitle" = "Uygulama artık Japonca da kullanılabiliyor — Konnichiwa!";
+"howitworks.step1.title" = "Görevini Oluştur";
+"howitworks.step1.subtitle" = "Sağ üstteki panel ikonuna dokunup görev listeni aç, sonra + ile ilk görevini ekle";
+"howitworks.step2.title" = "Gününü Planla";
+"howitworks.step2.subtitle" = "Oluşturduğun görevi listeden tutup zaman çizelgesine sürükle";
+"howitworks.step3.title" = "Zamanı Ayarla";
+"howitworks.step3.subtitle" = "Daha detaylı zaman ayarlamak istersen kenarları sürükle ya da saate dokunup tam zamanı seç.";
+"howitworks.button.done" = "Başla";
+"settings.howitworks.title" = "Nasıl Çalışır";
+"howitworks.button.next" = "Sonraki";
+"whatsnew.1.5.feature1.title" = "Ana Ekran Widget'ı";
+"whatsnew.1.5.feature1.subtitle" = "Günlük planın artık ana ekranında. Ana ekranda boş bir yere basılı tut, + simgesine dokun ve Daily Planner'ı ara.";
+
+"welcome.task.name" = "Daily Planner'a Hoş Geldin";
+"welcome.task.desc" = "İlk görevin. Boyutlandırmak ya da silmek için dokun, listendeki görevleri zaman çizelgesine sürükle.";
+
+"whatsnew.1.6.feature1.title" = "Günün 24 Saatini Planla";
+"whatsnew.1.6.feature1.subtitle" = "Gece kuşu ya da erkenci mi? Ayarlar → Gösterilen Saatler'den 00:00 – 23:59'u seç, tüm gününü planla.";
+"whatsnew.1.6.feature2.title" = "Yarını Planla";
+"whatsnew.1.6.feature2.subtitle" = "Üstteki gün adına dokun ve Yarın'ı seç, ertesi gününü önceden hazırla.";
+"whatsnew.1.6.feature3.title" = "Widget Saatlerine Uyuyor";
+"whatsnew.1.6.feature3.subtitle" = "Tüm 24 saati mi planlıyorsun? Widget artık gece geç ve sabah erken saatlerdeki görevlerini de gösteriyor.";
