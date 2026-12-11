@@ -17,6 +17,7 @@ struct TaskAddSheetView: View {
     @State private var name: String = ""
     @State private var color: String = "#85B8FF"
     @State private var icon: String?
+    @State private var notifyEnabled: Bool
     @State private var showDeleteConfirmation = false
 
     init(taskToEdit: TaskModel? = nil) {
@@ -24,6 +25,7 @@ struct TaskAddSheetView: View {
         _name = State(initialValue: taskToEdit?.name ?? "")
         _color = State(initialValue: taskToEdit?.color ?? "#85B8FF")
         _icon = State(initialValue: taskToEdit?.icon)
+        _notifyEnabled = State(initialValue: taskToEdit?.notifyEnabled ?? false)
     }
 
     let availableColors = [
@@ -67,6 +69,8 @@ struct TaskAddSheetView: View {
                             }
                         }
                 }
+
+                NotifyToggleSection(isOn: $notifyEnabled)
 
                 Section("taskadd.section.appearance".localized) {
                     VStack(alignment: .leading, spacing: 12) {
@@ -160,6 +164,7 @@ struct TaskAddSheetView: View {
             task.name = name
             task.color = color
             task.icon = icon
+            task.notifyEnabled = notifyEnabled
 
             // Save TaskModel changes first
             do {
@@ -179,7 +184,8 @@ struct TaskAddSheetView: View {
                 name: name,
                 desc: "",
                 color: color,
-                icon: icon
+                icon: icon,
+                notifyEnabled: notifyEnabled
             )
             modelContext.insert(task)
             dismiss()
@@ -203,6 +209,8 @@ struct TaskAddSheetView: View {
                 dayTask.name = newName
                 dayTask.color = newColor
                 dayTask.icon = newIcon
+                // Name is the notification title, so pending ones must pick up the rename.
+                NotificationScheduler.reschedule(for: dayTask)
             }
 
             try modelContext.save()

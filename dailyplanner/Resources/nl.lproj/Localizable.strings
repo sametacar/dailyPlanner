@@ -42,6 +42,7 @@
 "settings.timeformat.12h" = "12-uurs";
 "settings.timeformat.24h" = "24-uurs";
 "settings.timelinerange.label" = "Zichtbare uren";
+"settings.animations.label" = "Animaties";
 "settings.language.label" = "Taal";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -63,16 +64,14 @@
 /* Settings - Support Section */
 "settings.section.support" = "Ondersteuning";
 "settings.support.title" = "Ondersteun de ontwikkelaar";
-"settings.support.subtitle" = "Toon je waardering met een kleine fooi";
+"settings.support.subtitle" = "Steun met een kleine fooi";
 "settings.review.title" = "Beoordeel de app";
-"settings.review.subtitle" = "Vind je de app leuk? Laat een beoordeling achter";
+"settings.review.subtitle" = "Jouw beoordeling motiveert ons om meer te maken";
 
 /* Tips View */
 "tips.title" = "Ondersteuning";
 "tips.header.title" = "Ondersteun de ontwikkelaar";
-"tips.header.intro" = "Ik heb deze app voor mezelf gemaakt om mijn dag te organiseren. Ik hoop dat het jou ook helpt om productiever te worden.";
-"tips.header.message" = "Deze app zal altijd gratis en zonder advertenties zijn. Als je het leuk vindt en toekomstige updates wilt ondersteunen, zou ik zeer dankbaar zijn. Jouw ondersteuning motiveert me om door te gaan met ontwikkelen.";
-"tips.header.thanks" = "Bedankt, of je nu ondersteunt of niet! 💚";
+"tips.header.message" = "Deze app blijft altijd gratis en zonder advertenties. Als je hem leuk vindt, helpt een fooi me om door te blijven ontwikkelen, en een beoordeling van 5 sterren helpt net zoveel.";
 "tips.products.header" = "Kies een fooibedrag om je waardering te tonen";
 "tips.success.title" = "Bedankt! 💚";
 "tips.success.message" = "Jouw ondersteuning betekent alles!";
@@ -114,3 +113,11 @@
 "whatsnew.1.6.feature2.subtitle" = "Tik bovenaan op de naam van de dag en kies Morgen om je volgende dag alvast voor te bereiden.";
 "whatsnew.1.6.feature3.title" = "Widget volgt je uren";
 "whatsnew.1.6.feature3.subtitle" = "Plan je alle 24 uur? De widget toont nu ook je taken laat in de nacht en vroeg in de ochtend.";
+"whatsnew.1.8.feature1.title" = "Beam me up, Scotty";
+"whatsnew.1.8.feature1.subtitle" = "Zet een taak neer op je tijdlijn en hij verschijnt met een willekeurig effect: beamen, glitch, stuiteren en meer. Ook bij verwijderen zijn er nieuwe effecten.";
+"whatsnew.1.8.feature2.title" = "Visuele verbeteringen";
+"whatsnew.1.8.feature2.subtitle" = "Hier en daar een paar vrolijke boompjes, en alles ziet er wat mooier uit.";
+
+"notify.toggle.title" = "Herinner me op de starttijd";
+"notify.denied.footer" = "Meldingen staan uit. Zet ze aan in Instellingen.";
+"notify.settings.button" = "Open Instellingen";

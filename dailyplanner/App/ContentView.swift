@@ -11,6 +11,7 @@ import WhatsNewKit
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
     @State private var themeManager = ThemeManager.shared
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var showOnboarding = false
@@ -42,6 +43,11 @@ struct ContentView: View {
                     // Already has tasks - an existing user updating to this
                     // version, not a fresh install. Skip the walkthrough silently.
                     hasCompletedOnboarding = true
+                }
+            }
+            .onChange(of: scenePhase, initial: true) { _, phase in
+                if phase == .active {
+                    NotificationScheduler.reconcile(dayTasks)
                 }
             }
             .sheet(isPresented: $showOnboarding) {

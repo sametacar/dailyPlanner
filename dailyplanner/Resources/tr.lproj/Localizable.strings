@@ -50,6 +50,7 @@
 "settings.timeformat.12h" = "12 Saat";
 "settings.timeformat.24h" = "24 Saat";
 "settings.timelinerange.label" = "Gösterilen Saatler";
+"settings.animations.label" = "Animasyonlar";
 "settings.language.label" = "Dil";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -71,16 +72,14 @@
 /* Settings - Support Section */
 "settings.section.support" = "Destek";
 "settings.support.title" = "Geliştiriciyi Destekle";
-"settings.support.subtitle" = "Küçük bir bahşişle takdirini göster";
+"settings.support.subtitle" = "Küçük bir bahşişle destek ol";
 "settings.review.title" = "Uygulamayı Değerlendir";
-"settings.review.subtitle" = "Uygulamayı beğendiysen bize puan ver";
+"settings.review.subtitle" = "Puanın yeni özelliklere güç verir";
 
 /* Tips View */
 "tips.title" = "Destek";
 "tips.header.title" = "Geliştiriciyi Destekle";
-"tips.header.intro" = "Bu uygulamayı günümü organize etmek için kendime için yaptım. Umarım senin de verimliliğini artırır.";
-"tips.header.message" = "Bu uygulama her zaman ücretsiz ve reklamsız olacak. Eğer beğendiysen ve gelecekteki güncellemeleri desteklemek istersen,çok minnettar olurum. Desteğin beni geliştirmeye devam etmeye motive edecektir";
-"tips.header.thanks" = "Destek olsan da olmasan da teşekkürler! 💚";
+"tips.header.message" = "Bu uygulama her zaman ücretsiz ve reklamsız olacak. Beğendiysen bahşiş bırakmak geliştirmeye devam etmemi sağlar, 5 yıldızlı bir yorum da en az onun kadar değerli.";
 "tips.products.header" = "Takdirini göstermek için bir bahşiş miktarı seç";
 "tips.success.title" = "Teşekkürler! 💚";
 "tips.success.message" = "Desteğin benim için her şey demek!";
@@ -116,3 +115,11 @@
 "whatsnew.1.6.feature2.subtitle" = "Üstteki gün adına dokun ve Yarın'ı seç, ertesi gününü önceden hazırla.";
 "whatsnew.1.6.feature3.title" = "Widget Saatlerine Uyuyor";
 "whatsnew.1.6.feature3.subtitle" = "Tüm 24 saati mi planlıyorsun? Widget artık gece geç ve sabah erken saatlerdeki görevlerini de gösteriyor.";
+"whatsnew.1.8.feature1.title" = "Işınla beni Scotty";
+"whatsnew.1.8.feature1.subtitle" = "Bir görevi zaman çizelgene bıraktığında rastgele bir efektle yerine geliyor: ışınlanma, glitch, zıplama ve daha fazlası. Silerken de yeni efektler var.";
+"whatsnew.1.8.feature2.title" = "Görsel İyileştirmeler";
+"whatsnew.1.8.feature2.subtitle" = "Şuraya buraya birkaç mutlu küçük ağaç ve her şey biraz daha güzel görünüyor.";
+
+"notify.toggle.title" = "Başlangıç saatinde hatırlat";
+"notify.denied.footer" = "Bildirimler kapalı. Ayarlar'dan açabilirsin.";
+"notify.settings.button" = "Ayarları Aç";

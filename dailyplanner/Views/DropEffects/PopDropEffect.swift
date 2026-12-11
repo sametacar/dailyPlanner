@@ -1,5 +1,5 @@
 //
-//  DropInEffect.swift
+//  PopDropEffect.swift
 //  dailyplanner
 //
 //  Created by vili on 23.11.2026.
@@ -7,10 +7,10 @@
 
 import SwiftUI
 
-/// Makes a newly dropped task card pop in: it starts slightly smaller and
-/// transparent, then springs past its full size and settles into place.
-/// The counterpart of ShatterView, which plays when a card is deleted.
-struct DropInEffect: ViewModifier {
+/// Makes a newly dropped task card pop in: it starts much smaller, slightly
+/// tilted and transparent, then springs past its full size and settles into place.
+/// The counterpart of the delete effects (see DeleteEffects/).
+struct PopDropEffect: ViewModifier {
     /// Only cards that were just dropped play the effect; existing cards
     /// appearing (e.g. on launch or when switching days) stay still.
     let isActive: Bool
@@ -19,22 +19,18 @@ struct DropInEffect: ViewModifier {
     func body(content: Content) -> some View {
         let isWaiting = isActive && !isSettled
         content
-            .scaleEffect(isWaiting ? 0.6 : 1)
+            .scaleEffect(isWaiting ? 0.35 : 1)
+            .rotationEffect(.degrees(isWaiting ? -4 : 0))
             .opacity(isWaiting ? 0 : 1)
             .onAppear {
                 guard isActive else { return }
-                // Delayed until the system's own drop animation (the drag
-                // preview shrinking into place) is over, so the pop isn't
-                // hidden underneath it. Low damping gives the overshoot.
-                withAnimation(.spring(response: 0.45, dampingFraction: 0.5).delay(0.25)) {
+                // Low damping gives the overshoot.
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.38).delay(dropEffectStartDelay)) {
                     isSettled = true
                 }
+                DispatchQueue.main.asyncAfter(deadline: .now() + dropEffectStartDelay + 0.05) {
+                    dropHaptic(.light)
+                }
             }
-    }
-}
-
-extension View {
-    func dropInEffect(isActive: Bool) -> some View {
-        modifier(DropInEffect(isActive: isActive))
     }
 }

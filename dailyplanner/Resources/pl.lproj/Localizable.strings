@@ -42,6 +42,7 @@
 "settings.timeformat.12h" = "12-godzinny";
 "settings.timeformat.24h" = "24-godzinny";
 "settings.timelinerange.label" = "Widoczne godziny";
+"settings.animations.label" = "Animacje";
 "settings.language.label" = "Język";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -63,16 +64,14 @@
 /* Settings - Support Section */
 "settings.section.support" = "Wsparcie";
 "settings.support.title" = "Wesprzyj dewelopera";
-"settings.support.subtitle" = "Pokaż swoje uznanie małym napiwkiem";
+"settings.support.subtitle" = "Wesprzyj małym napiwkiem";
 "settings.review.title" = "Oceń aplikację";
-"settings.review.subtitle" = "Podoba Ci się aplikacja? Zostaw ocenę";
+"settings.review.subtitle" = "Twoja ocena napędza nowe funkcje";
 
 /* Tips View */
 "tips.title" = "Wsparcie";
 "tips.header.title" = "Wesprzyj dewelopera";
-"tips.header.intro" = "Stworzyłem tę aplikację dla siebie, aby organizować mój dzień. Mam nadzieję, że pomoże również zwiększyć twoją produktywność.";
-"tips.header.message" = "Ta aplikacja zawsze będzie darmowa i bez reklam. Jeśli ci się podoba i chcesz wesprzeć przyszłe aktualizacje, byłbym bardzo wdzięczny. Twoje wsparcie motywuje mnie do dalszego rozwijania.";
-"tips.header.thanks" = "Dziękuję, niezależnie czy wspierasz czy nie! 💚";
+"tips.header.message" = "Ta aplikacja zawsze będzie darmowa i bez reklam. Jeśli ci się podoba, napiwek pomaga mi ją dalej rozwijać, a ocena 5 gwiazdek pomaga tak samo.";
 "tips.products.header" = "Wybierz kwotę napiwku, aby okazać swoje uznanie";
 "tips.success.title" = "Dziękuję! 💚";
 "tips.success.message" = "Twoje wsparcie znaczy wszystko!";
@@ -114,3 +113,11 @@
 "whatsnew.1.6.feature2.subtitle" = "Stuknij nazwę dnia u góry i wybierz Jutro, aby z wyprzedzeniem przygotować kolejny dzień.";
 "whatsnew.1.6.feature3.title" = "Widżet dopasowuje się do godzin";
 "whatsnew.1.6.feature3.subtitle" = "Planujesz całą dobę? Widżet pokazuje teraz również zadania późną nocą i wczesnym rankiem.";
+"whatsnew.1.8.feature1.title" = "Teleportuj mnie, Scotty";
+"whatsnew.1.8.feature1.subtitle" = "Upuść zadanie na osi czasu, a pojawi się z losowym efektem: teleportacja, glitch, odbicie i inne. Usuwanie też ma nowe efekty.";
+"whatsnew.1.8.feature2.title" = "Usprawnienia wizualne";
+"whatsnew.1.8.feature2.subtitle" = "Kilka wesołych małych drzewek tu i tam, a wszystko wygląda nieco ładniej.";
+
+"notify.toggle.title" = "Przypomnij o czasie rozpoczęcia";
+"notify.denied.footer" = "Powiadomienia są wyłączone. Włącz je w Ustawieniach.";
+"notify.settings.button" = "Otwórz Ustawienia";

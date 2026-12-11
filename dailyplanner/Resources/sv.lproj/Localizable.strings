@@ -42,6 +42,7 @@
 "settings.timeformat.12h" = "12-timmar";
 "settings.timeformat.24h" = "24-timmar";
 "settings.timelinerange.label" = "Visade timmar";
+"settings.animations.label" = "Animationer";
 "settings.language.label" = "Språk";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -63,16 +64,14 @@
 /* Settings - Support Section */
 "settings.section.support" = "Stöd";
 "settings.support.title" = "Stöd utvecklaren";
-"settings.support.subtitle" = "Visa din uppskattning med en liten dricks";
+"settings.support.subtitle" = "Stöd med en liten dricks";
 "settings.review.title" = "Betygsätt appen";
-"settings.review.subtitle" = "Gillar du appen? Lämna ett betyg";
+"settings.review.subtitle" = "Ditt betyg motiverar oss att bygga mer";
 
 /* Tips View */
 "tips.title" = "Stöd";
 "tips.header.title" = "Stöd utvecklaren";
-"tips.header.intro" = "Jag byggde den här appen för att organisera min dag. Jag hoppas att den hjälper dig att öka din produktivitet också.";
-"tips.header.message" = "Den här appen kommer alltid vara gratis och utan reklam. Om du gillar den och vill stödja framtida uppdateringar, vore jag mycket tacksam. Ditt stöd motiverar mig att fortsätta utveckla.";
-"tips.header.thanks" = "Tack, oavsett om du stödjer eller inte! 💚";
+"tips.header.message" = "Den här appen kommer alltid vara gratis och utan reklam. Om du gillar den hjälper dricks mig att fortsätta utveckla, och ett betyg med 5 stjärnor hjälper lika mycket.";
 "tips.products.header" = "Välj ett dricksbelopp för att visa din uppskattning";
 "tips.success.title" = "Tack! 💚";
 "tips.success.message" = "Ditt stöd betyder allt!";
@@ -114,3 +113,11 @@
 "whatsnew.1.6.feature2.subtitle" = "Tryck på dagens namn högst upp och välj Imorgon för att förbereda nästa dag i förväg.";
 "whatsnew.1.6.feature3.title" = "Widgeten följer dina timmar";
 "whatsnew.1.6.feature3.subtitle" = "Planerar du alla 24 timmar? Widgeten visar nu även dina uppgifter sent på kvällen och tidigt på morgonen.";
+"whatsnew.1.8.feature1.title" = "Beama upp mig, Scotty";
+"whatsnew.1.8.feature1.subtitle" = "Släpp en uppgift på tidslinjen så dyker den upp med en slumpmässig effekt: teleportering, glitch, studs och mer. Även borttagning har nya effekter.";
+"whatsnew.1.8.feature2.title" = "Visuella förbättringar";
+"whatsnew.1.8.feature2.subtitle" = "Några glada små träd här och där, och allt ser lite finare ut.";
+
+"notify.toggle.title" = "Påminn mig vid starttiden";
+"notify.denied.footer" = "Aviseringar är avstängda. Slå på dem i Inställningar.";
+"notify.settings.button" = "Öppna Inställningar";

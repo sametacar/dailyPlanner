@@ -518,7 +518,7 @@ private struct AdjustTimeAnimation: View {
                         .padding(.top, 6)
 
                     HStack {
-                        Text("Start")
+                        Text("taskresize.starttime.title".localized)
                             .font(.system(size: 9))
                             .foregroundStyle(.secondary)
                         Spacer()
@@ -526,7 +526,7 @@ private struct AdjustTimeAnimation: View {
                             .font(.system(size: 9, weight: .semibold))
                     }
                     HStack {
-                        Text("End")
+                        Text("taskresize.endtime.title".localized)
                             .font(.system(size: 9))
                             .foregroundStyle(.secondary)
                         Spacer()

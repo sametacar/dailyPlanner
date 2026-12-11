@@ -17,6 +17,7 @@ enum DayPlanCopier {
     /// Deletes any existing tasks on `targetDate` and replaces them with copies of `sourceTasks`.
     static func copy(_ sourceTasks: [DayTaskModel], to targetDate: Date, replacing existingTasks: [DayTaskModel], modelContext: ModelContext) {
         for task in existingTasks {
+            NotificationScheduler.cancel(for: task)
             modelContext.delete(task)
         }
 
@@ -31,9 +32,11 @@ enum DayPlanCopier {
                 startHour: task.startHour,
                 endHour: task.endHour,
                 startMinute: task.startMinute,
-                endMinute: task.endMinute
+                endMinute: task.endMinute,
+                notifyEnabled: task.notifyEnabled
             )
             modelContext.insert(copy)
+            NotificationScheduler.reschedule(for: copy)
         }
     }
 }

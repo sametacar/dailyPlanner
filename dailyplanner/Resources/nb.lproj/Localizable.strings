@@ -42,6 +42,7 @@
 "settings.timeformat.12h" = "12-timer";
 "settings.timeformat.24h" = "24-timer";
 "settings.timelinerange.label" = "Viste timer";
+"settings.animations.label" = "Animasjoner";
 "settings.language.label" = "Språk";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -63,16 +64,14 @@
 /* Settings - Support Section */
 "settings.section.support" = "Støtt";
 "settings.support.title" = "Støtt utvikleren";
-"settings.support.subtitle" = "Vis din takknemlighet med et lite tips";
+"settings.support.subtitle" = "Støtt med et lite tips";
 "settings.review.title" = "Vurder appen";
-"settings.review.subtitle" = "Liker du appen? Gi oss en vurdering";
+"settings.review.subtitle" = "Vurderingen din motiverer oss til å bygge mer";
 
 /* Tips View */
 "tips.title" = "Støtt";
 "tips.header.title" = "Støtt utvikleren";
-"tips.header.intro" = "Jeg laget denne appen for meg selv for å organisere dagen min. Jeg håper den hjelper deg med å øke produktiviteten din også.";
-"tips.header.message" = "Denne appen vil alltid være gratis og uten reklame. Hvis du liker den og vil støtte fremtidige oppdateringer, vil jeg være veldig takknemlig. Din støtte motiverer meg til å fortsette å utvikle.";
-"tips.header.thanks" = "Takk, enten du støtter eller ikke! 💚";
+"tips.header.message" = "Denne appen vil alltid være gratis og uten reklame. Liker du den, hjelper en driks meg å fortsette å utvikle, og en 5-stjerners vurdering hjelper like mye.";
 "tips.products.header" = "Velg et tipsbeløp for å vise din takknemlighet";
 "tips.success.title" = "Takk! 💚";
 "tips.success.message" = "Din støtte betyr alt!";
@@ -114,3 +113,11 @@
 "whatsnew.1.6.feature2.subtitle" = "Trykk på dagens navn øverst og velg I morgen for å forberede neste dag på forhånd.";
 "whatsnew.1.6.feature3.title" = "Widgeten følger timene dine";
 "whatsnew.1.6.feature3.subtitle" = "Planlegger du alle 24 timer? Widgeten viser nå også oppgavene dine sent på kvelden og tidlig om morgenen.";
+"whatsnew.1.8.feature1.title" = "Beam meg opp, Scotty";
+"whatsnew.1.8.feature1.subtitle" = "Slipp en oppgave på tidslinjen, så kommer den inn med en tilfeldig effekt: teleportering, glitch, sprett og mer. Det er også nye effekter når du sletter.";
+"whatsnew.1.8.feature2.title" = "Visuelle forbedringer";
+"whatsnew.1.8.feature2.subtitle" = "Noen glade små trær her og der, og alt ser litt penere ut.";
+
+"notify.toggle.title" = "Minn meg på ved starttidspunktet";
+"notify.denied.footer" = "Varsler er slått av. Slå dem på i Innstillinger.";
+"notify.settings.button" = "Åpne Innstillinger";

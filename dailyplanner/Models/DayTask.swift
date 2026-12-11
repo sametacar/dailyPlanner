@@ -21,6 +21,7 @@ class DayTaskModel {
     var endHour: Int
     var startMinute: Int = 0
     var endMinute: Int = 0
+    var notifyEnabled: Bool = false
 
     init(
         taskId: UUID? = nil,
@@ -32,7 +33,8 @@ class DayTaskModel {
         startHour: Int,
         endHour: Int,
         startMinute: Int = 0,
-        endMinute: Int = 0
+        endMinute: Int = 0,
+        notifyEnabled: Bool = false
     ) {
         self.id = UUID()
         self.taskId = taskId
@@ -45,6 +47,7 @@ class DayTaskModel {
         self.endHour = endHour
         self.startMinute = startMinute
         self.endMinute = endMinute
+        self.notifyEnabled = notifyEnabled
     }
 
     /// Create a DayTaskModel from a TaskModel template
@@ -59,7 +62,8 @@ class DayTaskModel {
             startHour: startHour,
             endHour: endHour,
             startMinute: startMinute,
-            endMinute: endMinute
+            endMinute: endMinute,
+            notifyEnabled: task.notifyEnabled
         )
     }
 
@@ -75,7 +79,8 @@ class DayTaskModel {
             startHour: startHour,
             endHour: endHour,
             startMinute: startMinute,
-            endMinute: endMinute
+            endMinute: endMinute,
+            notifyEnabled: transfer.notifyEnabled
         )
     }
 

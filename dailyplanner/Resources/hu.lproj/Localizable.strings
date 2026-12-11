@@ -42,6 +42,7 @@
 "settings.timeformat.12h" = "12 órás";
 "settings.timeformat.24h" = "24 órás";
 "settings.timelinerange.label" = "Megjelenített órák";
+"settings.animations.label" = "Animációk";
 "settings.language.label" = "Nyelv";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -63,16 +64,14 @@
 /* Settings - Support Section */
 "settings.section.support" = "Támogatás";
 "settings.support.title" = "Támogasd a fejlesztőt";
-"settings.support.subtitle" = "Mutasd meg elismerésedet egy kis borravalóval";
+"settings.support.subtitle" = "Támogass egy kis borravalóval";
 "settings.review.title" = "Értékeld az alkalmazást";
-"settings.review.subtitle" = "Tetszik az alkalmazás? Hagyj egy értékelést";
+"settings.review.subtitle" = "Az értékelésed motivál az újabb fejlesztésekre";
 
 /* Tips View */
 "tips.title" = "Támogatás";
 "tips.header.title" = "Támogasd a fejlesztőt";
-"tips.header.intro" = "Ezt az alkalmazást magamnak készítettem, hogy rendszerezzem a napomat. Remélem, neked is segít növelni a produktivitásodat.";
-"tips.header.message" = "Ez az alkalmazás mindig ingyenes és reklám nélküli lesz. Ha tetszik, és szeretnéd támogatni a jövőbeli frissítéseket, igen hálás lennék. A támogatásod motivál, hogy folytassam a fejlesztést.";
-"tips.header.thanks" = "Köszönöm, akár támogatsz, akár nem! 💚";
+"tips.header.message" = "Ez az alkalmazás mindig ingyenes és reklámmentes marad. Ha tetszik, egy borravaló segít a fejlesztés folytatásában, egy 5 csillagos értékelés pedig ugyanannyit jelent.";
 "tips.products.header" = "Válassz egy borravalóösszeget, hogy kifejezd az elismerésedet";
 "tips.success.title" = "Köszönöm! 💚";
 "tips.success.message" = "A támogatásod mindent jelent!";
@@ -114,3 +113,11 @@
 "whatsnew.1.6.feature2.subtitle" = "Koppints fent a nap nevére, és válaszd a Holnap lehetőséget, hogy előre felkészülj a következő napra.";
 "whatsnew.1.6.feature3.title" = "A widget követi az óráidat";
 "whatsnew.1.6.feature3.subtitle" = "Mind a 24 órát tervezed? A widget mostantól a késő esti és kora reggeli feladataidat is mutatja.";
+"whatsnew.1.8.feature1.title" = "Sugározz fel, Scotty";
+"whatsnew.1.8.feature1.subtitle" = "Ejts egy feladatot az idővonalra, és véletlenszerű effekttel érkezik meg: teleportálás, glitch, pattogás és más. A törlésnek is új effektjei vannak.";
+"whatsnew.1.8.feature2.title" = "Vizuális finomítások";
+"whatsnew.1.8.feature2.subtitle" = "Néhány boldog kis fa itt-ott, és minden egy kicsit szebbnek tűnik.";
+
+"notify.toggle.title" = "Emlékeztető a kezdéskor";
+"notify.denied.footer" = "Az értesítések ki vannak kapcsolva. Kapcsold be a Beállításokban.";
+"notify.settings.button" = "Beállítások megnyitása";

@@ -150,6 +150,12 @@ class ThemeManager {
         }
     }
 
+    var animationsEnabled: Bool {
+        didSet {
+            UserDefaults.standard.set(animationsEnabled, forKey: "animationsEnabled")
+        }
+    }
+
     var language: LanguageMode {
         didSet {
             UserDefaults.standard.set(language.rawValue, forKey: "language")
@@ -178,6 +184,8 @@ class ThemeManager {
         } else {
             self.timelineRange = .sixToMidnight
         }
+
+        self.animationsEnabled = UserDefaults.standard.object(forKey: "animationsEnabled") as? Bool ?? true
 
         if let savedLanguage = UserDefaults.standard.string(forKey: "language"),
            let lang = LanguageMode(rawValue: savedLanguage) {

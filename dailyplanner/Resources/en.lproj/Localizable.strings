@@ -50,6 +50,7 @@
 "settings.timeformat.12h" = "12-Hour";
 "settings.timeformat.24h" = "24-Hour";
 "settings.timelinerange.label" = "Timeline Hours";
+"settings.animations.label" = "Animations";
 "settings.language.label" = "Language";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -71,16 +72,14 @@
 /* Settings - Support Section */
 "settings.section.support" = "Support";
 "settings.support.title" = "Support the Developer";
-"settings.support.subtitle" = "Show your appreciation with a small tip";
+"settings.support.subtitle" = "Support with a small tip";
 "settings.review.title" = "Review the App";
-"settings.review.subtitle" = "Enjoying the app? Leave us a review";
+"settings.review.subtitle" = "Your rating powers new features";
 
 /* Tips View */
 "tips.title" = "Support";
 "tips.header.title" = "Support the Developer";
-"tips.header.intro" = "I built this app for myself to organize my day. I hope it helps boost your productivity too.";
-"tips.header.message" = "This app will always be free and ad-free. If you enjoy it and want to support future updates, I'd be truly grateful. Your support motivates me to keep building.";
-"tips.header.thanks" = "Thank you, whether you tip or not! 💚";
+"tips.header.message" = "This app will always be free and ad-free. If you enjoy it, a tip helps me keep building, and a 5-star review helps just as much.";
 "tips.products.header" = "Choose a tip amount to show your appreciation";
 "tips.success.title" = "Thank you! 💚";
 "tips.success.message" = "Your support means everything!";
@@ -116,3 +115,11 @@
 "whatsnew.1.6.feature2.subtitle" = "Tap the day name at the top and choose Tomorrow to get your next day ready in advance.";
 "whatsnew.1.6.feature3.title" = "Widget Follows Your Hours";
 "whatsnew.1.6.feature3.subtitle" = "Planning all 24 hours? The widget now shows your late-night and early-morning tasks too.";
+"whatsnew.1.8.feature1.title" = "Beam Me Up, Scotty";
+"whatsnew.1.8.feature1.subtitle" = "Drop a task onto your timeline and it arrives with a random effect: beam in, glitch, bounce and more. Deleting has new effects too.";
+"whatsnew.1.8.feature2.title" = "Visual Refinements";
+"whatsnew.1.8.feature2.subtitle" = "A few happy little trees here and there, and everything looks a bit lovelier.";
+
+"notify.toggle.title" = "Remind me at start time";
+"notify.denied.footer" = "Notifications are off. Turn them on in Settings.";
+"notify.settings.button" = "Open Settings";

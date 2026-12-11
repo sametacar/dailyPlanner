@@ -50,6 +50,7 @@
 "settings.timeformat.12h" = "12時間表記";
 "settings.timeformat.24h" = "24時間表記";
 "settings.timelinerange.label" = "表示する時間帯";
+"settings.animations.label" = "アニメーション";
 "settings.language.label" = "言語";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -71,16 +72,14 @@
 /* Settings - Support Section */
 "settings.section.support" = "サポート";
 "settings.support.title" = "開発者をサポート";
-"settings.support.subtitle" = "少額のチップで感謝の気持ちを伝えましょう";
+"settings.support.subtitle" = "少額のチップでサポート";
 "settings.review.title" = "アプリを評価する";
-"settings.review.subtitle" = "アプリを気に入っていただけたら、レビューをお願いします";
+"settings.review.subtitle" = "あなたの評価が、新しい開発への励みになります";
 
 /* Tips View */
 "tips.title" = "サポート";
 "tips.header.title" = "開発者をサポート";
-"tips.header.intro" = "このアプリは、自分の一日を整理するために作りました。あなたの生産性向上にも役立てば嬉しいです。";
-"tips.header.message" = "このアプリはこれからもずっと無料・広告なしでご利用いただけます。気に入っていただけて、今後の更新を応援したいと思っていただけたら、本当に嬉しいです。あなたのサポートが、開発を続ける力になります。";
-"tips.header.thanks" = "チップをいただいても、いただかなくても、ありがとうございます！💚";
+"tips.header.message" = "このアプリはこれからもずっと無料・広告なしでご利用いただけます。気に入っていただけたら、チップは開発を続ける力になり、★5つのレビューも同じくらい大きな力になります。";
 "tips.products.header" = "感謝の気持ちを込めて、チップの金額を選んでください";
 "tips.success.title" = "ありがとうございます！💚";
 "tips.success.message" = "あなたのサポートが何よりの励みです！";
@@ -116,3 +115,11 @@
 "whatsnew.1.6.feature2.subtitle" = "上部の日付名をタップして「明日」を選べば、次の日を前もって準備できます。";
 "whatsnew.1.6.feature3.title" = "ウィジェットが表示時間帯に対応";
 "whatsnew.1.6.feature3.subtitle" = "24時間で計画していますか？ウィジェットにも深夜や早朝の予定が表示されるようになりました。";
+"whatsnew.1.8.feature1.title" = "スコッティ、転送してくれ";
+"whatsnew.1.8.feature1.subtitle" = "タスクをタイムラインにドロップすると、テレポート、グリッチ、バウンドなど、ランダムなエフェクトとともに登場します。削除にも新しいエフェクトが加わりました。";
+"whatsnew.1.8.feature2.title" = "ビジュアルの改善";
+"whatsnew.1.8.feature2.subtitle" = "あちこちにしあわせな小さな木を添えて、全体がちょっときれいになりました。";
+
+"notify.toggle.title" = "開始時刻に通知";
+"notify.denied.footer" = "通知がオフです。設定でオンにしてください。";
+"notify.settings.button" = "設定を開く";

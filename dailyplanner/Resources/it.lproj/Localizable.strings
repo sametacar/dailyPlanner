@@ -42,6 +42,7 @@
 "settings.timeformat.12h" = "12 ore";
 "settings.timeformat.24h" = "24 ore";
 "settings.timelinerange.label" = "Ore visibili";
+"settings.animations.label" = "Animazioni";
 "settings.language.label" = "Lingua";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -63,16 +64,14 @@
 /* Settings - Support Section */
 "settings.section.support" = "Supporta";
 "settings.support.title" = "Supporta lo sviluppatore";
-"settings.support.subtitle" = "Mostra il tuo apprezzamento con una piccola mancia";
+"settings.support.subtitle" = "Supporta con una piccola mancia";
 "settings.review.title" = "Valuta l'App";
-"settings.review.subtitle" = "Ti piace l'app? Lascia una recensione";
+"settings.review.subtitle" = "La tua valutazione ci motiva a fare di più";
 
 /* Tips View */
 "tips.title" = "Supporta";
 "tips.header.title" = "Supporta lo sviluppatore";
-"tips.header.intro" = "Ho creato quest'app per me stesso per organizzare la mia giornata. Spero che aiuti anche te ad aumentare la tua produttività.";
-"tips.header.message" = "Quest'app sarà sempre gratuita e senza pubblicità. Se ti piace e vuoi supportare i futuri aggiornamenti, te ne sarei molto grato. Il tuo supporto mi motiva a continuare a sviluppare.";
-"tips.header.thanks" = "Grazie, che tu supporti o meno! 💚";
+"tips.header.message" = "Quest'app sarà sempre gratuita e senza pubblicità. Se ti piace, una mancia mi aiuta a continuare a svilupparla, e una recensione a 5 stelle aiuta altrettanto.";
 "tips.products.header" = "Scegli un importo di mancia per mostrare il tuo apprezzamento";
 "tips.success.title" = "Grazie! 💚";
 "tips.success.message" = "Il tuo supporto significa tutto!";
@@ -114,3 +113,11 @@
 "whatsnew.1.6.feature2.subtitle" = "Tocca il nome del giorno in alto e scegli Domani per preparare in anticipo la tua prossima giornata.";
 "whatsnew.1.6.feature3.title" = "Il widget segue le tue ore";
 "whatsnew.1.6.feature3.subtitle" = "Pianifichi tutte le 24 ore? Ora il widget mostra anche le attività a tarda notte e di primo mattino.";
+"whatsnew.1.8.feature1.title" = "Teletrasportami, Scotty";
+"whatsnew.1.8.feature1.subtitle" = "Rilascia un'attività sulla timeline e arriva con un effetto casuale: teletrasporto, glitch, rimbalzo e altro. Anche l'eliminazione ha nuovi effetti.";
+"whatsnew.1.8.feature2.title" = "Miglioramenti visivi";
+"whatsnew.1.8.feature2.subtitle" = "Qualche alberello felice qua e là, e tutto sembra un po' più bello.";
+
+"notify.toggle.title" = "Ricordamelo all'ora di inizio";
+"notify.denied.footer" = "Le notifiche sono disattivate. Attivale in Impostazioni.";
+"notify.settings.button" = "Apri Impostazioni";

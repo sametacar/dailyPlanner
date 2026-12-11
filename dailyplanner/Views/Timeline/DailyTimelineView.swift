@@ -24,10 +24,15 @@ struct DailyTimelineView: View {
     @State private var highlightEpoch: Int = 0
     @State private var lastHighlightComputeTime: Date = .distantPast
     @State private var isBulkDeleting = false
+    @State private var bulkDeleteEffect = DeleteEffectStyle.shatter
     @State private var hasScrolledToCurrentHour = false
     @State private var backgroundedAt: Date?
     /// The card that was just dropped onto the timeline, so only it plays the drop-in effect.
     @State private var justAddedTaskId: UUID?
+    @State private var justAddedEffect = DropEffectStyle.pop
+    /// The one card showing its resize handles / schedule button. Owned here
+    /// so a tap on empty timeline space can deselect it.
+    @State private var selectedTaskId: UUID?
     /// Side the next day slides in from: tomorrow comes from the right, yesterday from the left.
     @State private var dayTransitionEdge: Edge = .trailing
     @Binding var showTasks: Bool
@@ -158,10 +163,16 @@ struct DailyTimelineView: View {
                                 ClosingTimeRow()
                             }
                             .background(Color.dpTimelineBackground)
+                            .onTapGesture {
+                                guard selectedTaskId != nil else { return }
+                                withAnimation(.easeInOut(duration: 0.2)) {
+                                    selectedTaskId = nil
+                                }
+                            }
 
                             // Foreground: Tasks overlay
                             ForEach(visibleTasks) { task in
-                                DayTaskCard(task: task, allTasks: todayTasks, isHighlighted: task.id == highlightedTaskId, highlightEpoch: highlightEpoch, isBulkDeleting: isBulkDeleting, isReadOnly: viewModel.isReadOnly, isJustAdded: task.id == justAddedTaskId)
+                                DayTaskCard(task: task, allTasks: todayTasks, isHighlighted: task.id == highlightedTaskId, highlightEpoch: highlightEpoch, isBulkDeleting: isBulkDeleting, bulkDeleteEffect: bulkDeleteEffect, isReadOnly: viewModel.isReadOnly, dropEffect: task.id == justAddedTaskId ? justAddedEffect : nil, selectedTaskId: $selectedTaskId)
                                     .offset(y: calculateYOffset(for: task))
                             }
 
@@ -421,11 +432,13 @@ struct DailyTimelineView: View {
             startMinute: range.startMinutes % 60,
             endMinute: range.endMinutes % 60
         )
+        justAddedEffect = themeManager.animationsEnabled ? DropEffectStyle.next() : .pop
         justAddedTaskId = dayTask.id
         modelContext.insert(dayTask)
+        NotificationScheduler.reschedule(for: dayTask)
         // Cleared once the effect has played, so the card doesn't pop in
         // again when it reappears later (e.g. after switching days).
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
             if justAddedTaskId == dayTask.id {
                 justAddedTaskId = nil
             }
@@ -503,9 +516,13 @@ struct DailyTimelineView: View {
             return
         }
 
-        // Play the shatter/dissolve effect on today's existing cards before replacing them
+        // Play a delete effect on today's existing cards before replacing them
+        let effect = themeManager.animationsEnabled
+            ? DeleteEffectStyle.next(shortestCardMinutes: tasksToReplace.map(\.durationMinutes).min() ?? 60)
+            : .shatter
+        bulkDeleteEffect = effect
         isBulkDeleting = true
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + effect.duration) {
             DayPlanCopier.copy(yesterdayTasks, to: viewModel.currentDate, replacing: tasksToReplace, modelContext: modelContext)
             isBulkDeleting = false
             print("Copied \(yesterdayTasks.count) task(s) from yesterday to today")
@@ -520,16 +537,31 @@ struct DayTaskCard: View {
     let isHighlighted: Bool
     let highlightEpoch: Int
     let isBulkDeleting: Bool
+    /// The delete effect every card plays when the whole day is replaced.
+    let bulkDeleteEffect: DeleteEffectStyle
     /// Yesterday's cards can't be selected, resized, rescheduled or deleted.
     let isReadOnly: Bool
-    /// Just dropped onto the timeline: plays the drop-in effect once.
-    let isJustAdded: Bool
+    /// Set while the card is just dropped onto the timeline: plays that entrance effect once.
+    let dropEffect: DropEffectStyle?
+    /// Shared with the timeline so only one card is selected at a time and
+    /// tapping empty space clears it.
+    @Binding var selectedTaskId: UUID?
     @Environment(\.modelContext) private var modelContext
     @Environment(\.colorScheme) private var colorScheme
     @Environment(ThemeManager.self) private var themeManager
-    @State private var isSelected = false
+    private var isSelected: Bool {
+        get { selectedTaskId == task.id }
+        nonmutating set {
+            if newValue {
+                selectedTaskId = task.id
+            } else if selectedTaskId == task.id {
+                selectedTaskId = nil
+            }
+        }
+    }
     @State private var showDeleteAlert = false
     @State private var isDeleting = false
+    @State private var deleteEffect = DeleteEffectStyle.shatter
     @State private var pulsedEpoch: Int = -1
     @State private var iconPulseScale: CGFloat = 1.0
     @State private var activeResizeMode: ResizeMode?
@@ -652,10 +684,15 @@ struct DayTaskCard: View {
 
             // Main task content
             ZStack {
-                HStack {
+                HStack(alignment: .center, spacing: 4) {
                     Text(task.name)
                         .font(.system(size: taskFontSize, weight: .semibold))
                         .foregroundStyle(.black.opacity(0.92))
+                    if task.notifyEnabled && !isReadOnly {
+                        Image(systemName: "bell")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(.black.opacity(0.45))
+                    }
                     Spacer()
                 }
                 .padding(.horizontal, 12)
@@ -875,17 +912,19 @@ struct DayTaskCard: View {
         // the bottom edge stays anchored and only the top edge (and the
         // handle on it) tracks the finger - see liveOffsetY.
         .offset(y: liveOffsetY)
-        .dropInEffect(isActive: isJustAdded)
+        .dropInEffect(dropEffect)
+        .deleteOutEffect(isDeleting ? deleteEffect : nil, color: Color(hex: task.color))
         .padding(.leading, 73) // Time label width (60) + spacing (12) + divider (1)
         .padding(.trailing, 8)
-        .opacity(isDeleting ? 0.0 : 1.0)
+        .opacity(isDeleting && deleteEffect == .shatter ? 0.0 : 1.0)
         .overlay {
-            if isDeleting {
+            if isDeleting && deleteEffect == .shatter {
                 ShatterView(task: task, taskHeight: taskHeight)
             }
         }
         .onChange(of: isBulkDeleting) { _, newValue in
             if newValue {
+                deleteEffect = bulkDeleteEffect
                 isDeleting = true
             }
         }
@@ -897,13 +936,13 @@ struct DayTaskCard: View {
                 isSelected = false
             }
         }
-        .alert("Delete Task", isPresented: $showDeleteAlert) {
-            Button("Cancel", role: .cancel) {}
-            Button("Delete", role: .destructive) {
+        .alert("taskedit.button.delete".localized, isPresented: $showDeleteAlert) {
+            Button("delete.button.cancel".localized, role: .cancel) {}
+            Button("delete.button.delete".localized, role: .destructive) {
                 deleteTask()
             }
         } message: {
-            Text("Are you sure you want to delete '\(task.name)'?")
+            Text("delete.confirmation.title".localized(with: task.name))
         }
         .sheet(isPresented: $showScheduleSheet) {
             TaskScheduleSheet(
@@ -912,11 +951,12 @@ struct DayTaskCard: View {
                 initialStartMinute: task.startMinute,
                 initialEndHour: task.endHour,
                 initialEndMinute: task.endMinute,
+                initialNotifyEnabled: task.notifyEnabled,
                 isValidRange: { startHour, startMinute, endHour, endMinute in
                     isValidRange(startHour: startHour, startMinute: startMinute, endHour: endHour, endMinute: endMinute)
                 },
-                onSave: { startHour, startMinute, endHour, endMinute in
-                    commitRange(startHour: startHour, startMinute: startMinute, endHour: endHour, endMinute: endMinute)
+                onSave: { startHour, startMinute, endHour, endMinute, notifyEnabled in
+                    commitRange(startHour: startHour, startMinute: startMinute, endHour: endHour, endMinute: endMinute, notifyEnabled: notifyEnabled)
                 },
                 onDelete: {
                     showScheduleSheet = false
@@ -933,12 +973,14 @@ struct DayTaskCard: View {
         return canResize(newStartTotalMinutes: start, newEndTotalMinutes: end)
     }
 
-    private func commitRange(startHour: Int, startMinute: Int, endHour: Int, endMinute: Int) {
+    private func commitRange(startHour: Int, startMinute: Int, endHour: Int, endMinute: Int, notifyEnabled: Bool) {
         guard isValidRange(startHour: startHour, startMinute: startMinute, endHour: endHour, endMinute: endMinute) else { return }
         task.startHour = startHour
         task.startMinute = startMinute
         task.endHour = endHour
         task.endMinute = endMinute
+        task.notifyEnabled = notifyEnabled
+        NotificationScheduler.reschedule(for: task)
     }
 
     /// Snaps a drag offset to the nearest 15-minute step and clamps it against
@@ -969,6 +1011,7 @@ struct DayTaskCard: View {
             if canResize(newStartTotalMinutes: snapped, newEndTotalMinutes: task.endTotalMinutes) {
                 task.startHour = snapped / 60
                 task.startMinute = snapped % 60
+                NotificationScheduler.reschedule(for: task)
                 print("Task resized: \(task.name) now starts at \(snapped / 60):\(snapped % 60)")
             } else {
                 print("Cannot resize: would overlap with another task")
@@ -1007,13 +1050,18 @@ struct DayTaskCard: View {
     }
 
     private func deleteTask() {
-        // Start dissolve animation
+        // Start the delete effect
+        let effect = themeManager.animationsEnabled
+            ? DeleteEffectStyle.next(shortestCardMinutes: task.durationMinutes)
+            : .shatter
+        deleteEffect = effect
         isDeleting = true
 
-        // Perform actual deletion after dissolve animation completes
-        // Wait for all pieces to fall all the way to bottom of screen
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) {
+        // Perform actual deletion after the effect completes (for the shatter
+        // effect: once all pieces have fallen all the way to bottom of screen)
+        DispatchQueue.main.asyncAfter(deadline: .now() + effect.duration) {
             withAnimation(.easeOut(duration: 0.2)) {
+                NotificationScheduler.cancel(for: task)
                 modelContext.delete(task)
                 print("Task deleted: \(task.name)")
             }
@@ -1063,11 +1111,14 @@ struct ResizeHandle: View {
             )
             .frame(width: 32, height: 3.5)
             .shadow(color: .white.opacity(0.3), radius: 2, x: 0, y: 0)
-            // contentShape below already gives this a generous 50x24 drag
-            // target independent of layout size, so no vertical padding is
-            // needed here - padding would only inflate the handle's real
-            // layout height, forcing the selected card to visually grow.
-            .contentShape(Rectangle().size(width: 50, height: 24))
+            // contentShape below gives this a generous 90x26 drag target
+            // independent of layout size, so no vertical padding is needed
+            // here - padding would only inflate the handle's real layout
+            // height, forcing the selected card to visually grow. The target
+            // is centered on the capsule horizontally and extends only
+            // toward the card's interior, since the card clips (and so
+            // hit-tests) anything beyond its own edge.
+            .contentShape(Path(CGRect(x: -29, y: position == .top ? -3 : -22.5, width: 90, height: 26)))
     }
 }
 

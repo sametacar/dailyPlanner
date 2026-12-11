@@ -24,23 +24,11 @@ struct TipsView: View {
                         Text("tips.header.title".localized)
                             .font(.title2.bold())
 
-                        VStack(spacing: 10) {
-                            Text("tips.header.intro".localized)
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .multilineTextAlignment(.center)
-
-                            Text("tips.header.message".localized)
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .multilineTextAlignment(.center)
-
-                            Text("tips.header.thanks".localized)
-                                .font(.subheadline)
-                                .foregroundStyle(.green)
-                                .multilineTextAlignment(.center)
-                        }
-                        .padding(.horizontal, 24)
+                        Text("tips.header.message".localized)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 24)
                     }
                     .padding(.top, 12)
 

@@ -120,6 +120,29 @@ enum AppWhatsNew {
                     backgroundColor: .accentColor,
                     foregroundColor: .white
                 )
+            ),
+            WhatsNew(
+                version: "1.8",
+                title: WhatsNew.Title(
+                    text: WhatsNew.Text(AppWhatsNew.titleWithVersion("1.8"))
+                ),
+                features: [
+                    WhatsNew.Feature(
+                        image: .init { BeamInIcon() },
+                        title: .init("whatsnew.1.8.feature1.title".localized),
+                        subtitle: .init("whatsnew.1.8.feature1.subtitle".localized)
+                    ),
+                    WhatsNew.Feature(
+                        image: .init { PaintCanvasIcon() },
+                        title: .init("whatsnew.1.8.feature2.title".localized),
+                        subtitle: .init("whatsnew.1.8.feature2.subtitle".localized)
+                    )
+                ],
+                primaryAction: WhatsNew.PrimaryAction(
+                    title: .init("whatsnew.button.continue".localized),
+                    backgroundColor: .accentColor,
+                    foregroundColor: .white
+                )
             )
         ]
     }

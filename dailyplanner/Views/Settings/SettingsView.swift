@@ -86,6 +86,13 @@ struct SettingsView: View {
                         }
                     }
 
+                    // Animations Toggle
+                    Toggle("settings.animations.label".localized,
+                           isOn: Binding(
+                               get: { themeManager.animationsEnabled },
+                               set: { themeManager.animationsEnabled = $0 }
+                           ))
+
                     // Language Picker
                     Picker("settings.language.label".localized,
                            selection: Binding(

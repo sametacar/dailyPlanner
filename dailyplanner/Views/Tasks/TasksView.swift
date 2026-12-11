@@ -95,7 +95,9 @@ struct TasksView: View {
         }
         .onChange(of: taskToEdit) { _, newValue in
             if newValue == nil {
-                isEditMode = false
+                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                    isEditMode = false
+                }
             }
         }
     }
@@ -106,35 +108,48 @@ struct TaskItem: View {
     let isEditMode: Bool
     let onEdit: () -> Void
 
+    /// In edit mode every card shows the same wrench-and-screwdriver as the
+    /// header button (including cards without an icon of their own), to
+    /// signal that tapping a card edits it.
+    private var watermarkIcon: String? {
+        isEditMode ? "wrench.and.screwdriver" : task.icon
+    }
+
     var body: some View {
-        HStack {
+        HStack(spacing: 4) {
             Text(task.name)
                 .font(.system(.body, design: .default))
                 .fontWeight(.semibold)
                 .foregroundStyle(.black.opacity(0.74))
-            Spacer()
-
-            if isEditMode {
-                Image(systemName: "chevron.right")
-                    .font(.body)
-                    .foregroundStyle(.black.opacity(0.5))
+            if task.notifyEnabled {
+                Image(systemName: "bell")
+                    .font(.system(size: 9, weight: .semibold))
+                    .foregroundStyle(.black.opacity(0.45))
             }
+            Spacer()
         }
         .padding()
         .background(
             ZStack {
                 Color(hex: task.color)
 
-                if let icon = task.icon {
+                if let icon = watermarkIcon {
                     GeometryReader { geo in
                         Image(systemName: icon)
-                            .font(.system(size: geo.size.height * 1.4, weight: .bold))
+                            .font(.system(size: geo.size.height * 0.7, weight: .bold))
                             .foregroundStyle(.white.opacity(0.35))
                             .rotationEffect(.degrees(-12))
-                            .position(x: geo.size.width - 4, y: geo.size.height * 0.5 + 8)
+                            .position(x: geo.size.width - 20, y: geo.size.height * 0.5 + 8)
+                            // New identity per symbol, so swapping the card's
+                            // icon for the edit-mode one plays the transition.
+                            .id(icon)
+                            .transition(.scale(scale: 0.4).combined(with: .opacity))
                     }
                 }
             }
+            // Slower than the header button's own toggle spring, so the icon
+            // swap reads as a deliberate change rather than a flicker.
+            .animation(.easeInOut(duration: 0.7), value: watermarkIcon)
         )
         .cornerRadius(8)
         .contentShape(Rectangle())
@@ -149,7 +164,8 @@ struct TaskItem: View {
             name: task.name,
             desc: task.desc,
             color: task.color,
-            icon: task.icon
+            icon: task.icon,
+            notifyEnabled: task.notifyEnabled
         ))
     }
 }

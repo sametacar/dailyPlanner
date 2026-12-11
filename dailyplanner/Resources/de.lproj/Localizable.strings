@@ -42,6 +42,7 @@
 "settings.timeformat.12h" = "12-Stunden";
 "settings.timeformat.24h" = "24-Stunden";
 "settings.timelinerange.label" = "Angezeigte Stunden";
+"settings.animations.label" = "Animationen";
 "settings.language.label" = "Sprache";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -63,16 +64,14 @@
 /* Settings - Support Section */
 "settings.section.support" = "Unterstützen";
 "settings.support.title" = "Unterstütze den Entwickler";
-"settings.support.subtitle" = "Zeige deine Wertschätzung mit einem kleinen Trinkgeld";
+"settings.support.subtitle" = "Unterstütze mit einem kleinen Trinkgeld";
 "settings.review.title" = "Bewerte die App";
-"settings.review.subtitle" = "Gefällt dir die App? Hinterlasse eine Bewertung";
+"settings.review.subtitle" = "Deine Bewertung treibt neue Funktionen an";
 
 /* Tips View */
 "tips.title" = "Unterstützen";
 "tips.header.title" = "Unterstütze den Entwickler";
-"tips.header.intro" = "Ich habe diese App für mich selbst erstellt, um meinen Tag zu organisieren. Ich hoffe, sie hilft auch dir, produktiver zu sein.";
-"tips.header.message" = "Diese App wird immer kostenlos und werbefrei sein. Wenn sie dir gefällt und du zukünftige Updates unterstützen möchtest, wäre ich sehr dankbar. Deine Unterstützung motiviert mich weiterzumachen.";
-"tips.header.thanks" = "Danke, egal ob du unterstützt oder nicht! 💚";
+"tips.header.message" = "Diese App wird immer kostenlos und werbefrei sein. Wenn sie dir gefällt, hilft mir ein Trinkgeld beim Weiterentwickeln, und eine 5-Sterne-Bewertung hilft genauso viel.";
 "tips.products.header" = "Wähle einen Trinkgeldbetrag, um deine Wertschätzung zu zeigen";
 "tips.success.title" = "Vielen Dank! 💚";
 "tips.success.message" = "Deine Unterstützung bedeutet mir alles!";
@@ -114,3 +113,11 @@
 "whatsnew.1.6.feature2.subtitle" = "Tippe oben auf den Tagesnamen und wähle Morgen, um deinen nächsten Tag vorzubereiten.";
 "whatsnew.1.6.feature3.title" = "Widget folgt deinen Stunden";
 "whatsnew.1.6.feature3.subtitle" = "Planst du alle 24 Stunden? Das Widget zeigt jetzt auch deine Aufgaben spät in der Nacht und früh am Morgen.";
+"whatsnew.1.8.feature1.title" = "Beam mich hoch, Scotty";
+"whatsnew.1.8.feature1.subtitle" = "Ziehe eine Aufgabe auf die Zeitleiste, und sie erscheint mit einem zufälligen Effekt: Beamen, Glitch, Hüpfen und mehr. Auch beim Löschen gibt es neue Effekte.";
+"whatsnew.1.8.feature2.title" = "Optische Verbesserungen";
+"whatsnew.1.8.feature2.subtitle" = "Hier und da ein paar glückliche kleine Bäume, und alles sieht ein bisschen schöner aus.";
+
+"notify.toggle.title" = "Zur Startzeit erinnern";
+"notify.denied.footer" = "Mitteilungen sind deaktiviert. Aktiviere sie in den Einstellungen.";
+"notify.settings.button" = "Einstellungen öffnen";

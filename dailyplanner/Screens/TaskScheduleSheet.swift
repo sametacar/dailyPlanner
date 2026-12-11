@@ -12,7 +12,7 @@ import SwiftUI
 struct TaskScheduleSheet: View {
     let taskName: String
     let isValidRange: (Int, Int, Int, Int) -> Bool
-    let onSave: (Int, Int, Int, Int) -> Void
+    let onSave: (Int, Int, Int, Int, Bool) -> Void
     let onDelete: () -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -20,6 +20,7 @@ struct TaskScheduleSheet: View {
     @State private var startMinute: Int
     @State private var endHour: Int
     @State private var endMinute: Int
+    @State private var notifyEnabled: Bool
 
     private let minuteOptions = [0, 15, 30, 45]
 
@@ -29,8 +30,9 @@ struct TaskScheduleSheet: View {
         initialStartMinute: Int,
         initialEndHour: Int,
         initialEndMinute: Int,
+        initialNotifyEnabled: Bool,
         isValidRange: @escaping (Int, Int, Int, Int) -> Bool,
-        onSave: @escaping (Int, Int, Int, Int) -> Void,
+        onSave: @escaping (Int, Int, Int, Int, Bool) -> Void,
         onDelete: @escaping () -> Void
     ) {
         self.taskName = taskName
@@ -41,6 +43,7 @@ struct TaskScheduleSheet: View {
         _startMinute = State(initialValue: initialStartMinute)
         _endHour = State(initialValue: initialEndHour)
         _endMinute = State(initialValue: initialEndMinute)
+        _notifyEnabled = State(initialValue: initialNotifyEnabled)
     }
 
     private var isValid: Bool {
@@ -65,12 +68,14 @@ struct TaskScheduleSheet: View {
                     }
                 }
 
+                NotifyToggleSection(isOn: $notifyEnabled)
+
                 Section {
                     Button(action: onDelete) {
                         HStack {
                             Spacer()
                             Label("taskschedule.button.remove".localized, systemImage: "calendar.badge.minus")
-                                .foregroundStyle(.indigo)
+                                .foregroundStyle(.red)
                             Spacer()
                         }
                     }
@@ -87,14 +92,14 @@ struct TaskScheduleSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("taskedit.button.save".localized) {
-                        onSave(startHour, startMinute, endHour, endMinute)
+                        onSave(startHour, startMinute, endHour, endMinute, notifyEnabled)
                         dismiss()
                     }
                     .disabled(!isValid)
                 }
             }
         }
-        .presentationDetents([.fraction(0.6)])
+        .presentationDetents([.fraction(0.68)])
     }
 
     /// Shared hour/minute wheel row, used identically for the start and end

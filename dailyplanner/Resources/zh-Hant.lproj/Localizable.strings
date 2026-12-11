@@ -50,6 +50,7 @@
 "settings.timeformat.12h" = "12小時制";
 "settings.timeformat.24h" = "24小時制";
 "settings.timelinerange.label" = "顯示時段";
+"settings.animations.label" = "動畫";
 "settings.language.label" = "語言";
 "settings.language.english" = "English";
 "settings.language.turkish" = "Türkçe";
@@ -71,16 +72,14 @@
 /* Settings - Support Section */
 "settings.section.support" = "支持";
 "settings.support.title" = "支持開發者";
-"settings.support.subtitle" = "用小費表達你的感激";
+"settings.support.subtitle" = "用小費表達支持";
 "settings.review.title" = "評價應用程式";
-"settings.review.subtitle" = "喜歡這個應用程式嗎？留下您的評價吧";
+"settings.review.subtitle" = "您的評價為新功能注入動力";
 
 /* Tips View */
 "tips.title" = "支持";
 "tips.header.title" = "支持開發者";
-"tips.header.intro" = "我為自己開發了這個應用程式來規劃我的一天。 希望它也能幫助你提高生產力。";
-"tips.header.message" = "這個應用程式將永遠免費且無廣告。如果你喜歡它並希望支持未來的更新， 我將非常感激。你的支持激勵我繼續開發。";
-"tips.header.thanks" = "無論你是否支持，都感謝你！💚";
+"tips.header.message" = "這個應用程式將永遠免費且無廣告。如果你喜歡它，小費能幫助我繼續開發，五星好評同樣重要。";
 "tips.products.header" = "選擇一個小費金額來表達你的感激";
 "tips.success.title" = "謝謝你！💚";
 "tips.success.message" = "你的支持對我意義重大！";
@@ -116,3 +115,11 @@
 "whatsnew.1.6.feature2.subtitle" = "輕點頂部的日期名稱並選擇「明天」，提前安排好下一天。";
 "whatsnew.1.6.feature3.title" = "小工具跟隨你的時段";
 "whatsnew.1.6.feature3.subtitle" = "規劃全天 24 小時？小工具現在也會顯示你深夜和清晨的任務。";
+"whatsnew.1.8.feature1.title" = "史考特，把我傳送上去";
+"whatsnew.1.8.feature1.subtitle" = "把任務拖放到時間軸上，它會以隨機特效登場：傳送、故障、彈跳等等。刪除任務時也有了新特效。";
+"whatsnew.1.8.feature2.title" = "視覺優化";
+"whatsnew.1.8.feature2.subtitle" = "這裡那裡添幾棵快樂的小樹，一切看起來都更美了一點。";
+
+"notify.toggle.title" = "開始時提醒我";
+"notify.denied.footer" = "通知已關閉。請在「設定」中開啟。";
+"notify.settings.button" = "打開設定";
